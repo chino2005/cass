@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una Carta Para Ti ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+
+    /* 🔧 CORRECCIÓN IMPORTANTE */
+    overflow-y:auto;
+
+    font-family:'Cormorant Garamond', serif;
+}
+
+/* Corazones flotando */
+
+.heart{
+    position:fixed;
+    color:rgba(255,255,255,0.7);
+    font-size:20px;
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    to{
+        transform:translateY(-150px);
+        opacity:0;
+    }
+}
+
+.paper{
+    width:100%;
+    max-width:850px;
+    background:#fffdf8;
+    padding:60px;
+    border-radius:20px;
+    box-shadow:
+    0 25px 50px rgba(0,0,0,.2),
+    inset 0 0 20px rgba(0,0,0,.05);
+    position:relative;
+}
+
+.paper::before{
+    content:"❤️";
+    position:absolute;
+    top:20px;
+    right:25px;
+    font-size:35px;
+}
+
+.titulo{
+    text-align:center;
+    font-family:'Great Vibes', cursive;
+    font-size:4.5rem;
+    color:#d6336c;
+    margin-bottom:10px;
+}
+
+.fecha{
+    text-align:center;
+    color:#777;
+    margin-bottom:40px;
+    font-style:italic;
+}
+
+.carta{
+    font-size:1.5rem;
+    line-height:2;
+    color:#444;
+    text-align:justify;
+}
+
+.firma{
+    margin-top:50px;
+    text-align:right;
+}
+
+.firma p:first-child{
+    font-size:1.4rem;
+    color:#555;
+}
+
+.nombre{
+    font-family:'Great Vibes', cursive;
+    font-size:3rem;
+    color:#d6336c;
+}
+
+.linea{
+    width:120px;
+    height:3px;
+    background:#d6336c;
+    margin:25px auto;
+    border-radius:20px;
+}
+
+/* BOTÓN CONTINUAR */
+.boton-continuar{
+    margin-top:40px;
+    display:flex;
+    justify-content:center;
+}
+
+.boton-continuar button{
+    background:#d6336c;
+    color:white;
+    border:none;
+    padding:12px 35px;
+    font-size:1.2rem;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+/* SEGUNDA PÁGINA */
+#pagina2{
+    display:none;
+    width:100%;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+}
+
+/* FLOR */
+.flor-contenedor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.titulo-flor {
+    font-size: 24px;
+    font-style: italic;
+    margin-bottom: 10px;
+    color: #000;
+}
+
+svg {
+    width: 320px;
+    height: 420px;
+    filter: drop-shadow(0 4px 4px rgba(0,0,0,0.15));
+}
+
+#flor-movil {
+    transform-origin: 100px 150px;
+    animation: sway 5s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+    0% { transform: rotate(-4deg); }
+    100% { transform: rotate(4deg); }
+}
+
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    display: none;
+    width: 300px;
+    text-align: center;
+    z-index: 1000;
+}
+
+.modal img {
+    width: 100%;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: #888;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    display: none;
+    z-index: 999;
+}
+
+.video-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.video-overlay video {
+    width: 90%;
+    max-height: 90%;
+}
+
+.close-video {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: white;
+    cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- CARTA -->
+<div class="paper" id="pagina1">
+
+    <h1 class="titulo">Para Cass</h1>
+
+    <p class="fecha">13 de Junio de 2026</p>
+
+    <div class="linea"></div>
+
+    <div class="carta">
+
+        Cass,
+
+        <br><br>
+
+        Eres una persona que llego a mi vida de manera inesperada ,
+        y dejaste una chispa tan profunda que terminaste convirtiéndote
+        en parte de mi vida.
+
+        <br><br>
+
+        Algo que siempre me ha impresionado de tu es tu forma de ser, eres una persona muy inteligente, auténtica y con un corazón enorme.
+
+        <br><br>
+
+        Me alegra muchisimo haber coincidido contigo, a pesar de que no confias o crees mucho en mi, pero te aseguro que no pienso hacerte algun mal, al contrario quiero conocerte aun mas de lo que ya te conozco, quiero compartir momentos y demas cosas.
+
+        <br><br>
+
+        Quiero que sepas que admiro la persona que eres y que me siento
+        afortunado de haberte conocido aquel dia...
+
+        <br><br>
+
+        Si algún día dudas de mi, vuelve a leer esta carta
+        y recuerda que detrás de cada palabra hay un corazón que late por ti y la trasnochada que me pegue parea terminar esto jsjsjsjs.
+
+        <br><br>
+
+        Quisiera expresar muchisimo mas mediante esta carta pero me faltaria muchisimo tiempo, pero ya te dije no eres un interes momentaneo como piensas, eres importante no lo olvides...
+
+    </div>
+
+    <div class="firma">
+        <p>Con mucho aprecio,</p>
+        <div class="nombre">Vic Ch.❤️</div>
+    </div>
+
+    <div class="boton-continuar">
+        <button onclick="mostrarFlor()">CONTINUAR</button>
+    </div>
+
+</div>
+
+<!-- FLOR -->
+<div id="pagina2">
+
+<div class="flor-contenedor">
+  <div class="titulo-flor">🌸 Presiona cada pétalo</div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <div class="modal" id="modal">
+    <button class="close-btn" id="closeBtn">✖</button>
+    <h3>NIÑITA TE QUIERO 💖</h3>
+    <img id="modalImage" src="" alt="imagen">
+  </div>
+
+  <div id="videoOverlay" class="video-overlay">
+    <button id="closeVideo" class="close-video">✖</button>
+    <video id="videoPlayer" controls autoplay></video>
+  </div>
+
+  <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+
+    <defs>
+      <radialGradient id="petaloGrad">
+        <stop offset="0%" stop-color="#fff" />
+        <stop offset="90%" stop-color="#d9d9d9" />
+      </radialGradient>
+
+      <linearGradient id="talloGrad">
+        <stop offset="0%" stop-color="#3ca033" />
+        <stop offset="100%" stop-color="#1e541e" />
+      </linearGradient>
+
+      <linearGradient id="hojaGrad">
+        <stop offset="0%" stop-color="#4caf50" />
+        <stop offset="100%" stop-color="#1b5e20" />
+      </linearGradient>
+
+      <radialGradient id="centroGrad">
+        <stop offset="40%" stop-color="#fff176" />
+        <stop offset="80%" stop-color="#fbc02d" />
+        <stop offset="100%" stop-color="#c6a700" />
+      </radialGradient>
+    </defs>
+
+    <rect x="95" y="150" width="10" height="120" fill="url(#talloGrad)" rx="5" />
+
+    <ellipse cx="80" cy="180" rx="12" ry="25" fill="url(#hojaGrad)" transform="rotate(-30 80 180)" />
+    <ellipse cx="120" cy="180" rx="12" ry="25" fill="url(#hojaGrad)" transform="rotate(30 120 180)" />
+
+    <g id="flor-movil">
+
+      <g fill="url(#petaloGrad)" stroke="#bbb">
+        <ellipse cx="100" cy="60" rx="18" ry="28" data-index="1"/>
+        <ellipse cx="130" cy="75" rx="18" ry="28" transform="rotate(45 130 75)" data-index="2"/>
+        <ellipse cx="145" cy="100" rx="18" ry="28" transform="rotate(90 145 100)" data-index="3"/>
+        <ellipse cx="130" cy="125" rx="18" ry="28" transform="rotate(135 130 125)" data-index="4"/>
+        <ellipse cx="100" cy="140" rx="18" ry="28" transform="rotate(180 100 140)" data-index="5"/>
+        <ellipse cx="70" cy="125" rx="18" ry="28" transform="rotate(225 70 125)" data-index="6"/>
+        <ellipse cx="55" cy="100" rx="18" ry="28" transform="rotate(270 55 100)" data-index="7"/>
+        <ellipse cx="70" cy="75" rx="18" ry="28" transform="rotate(315 70 75)" data-index="8"/>
+      </g>
+
+      <circle cx="100" cy="100" r="22" fill="rgba(0,0,0,0.15)" />
+      <circle cx="100" cy="100" r="20" fill="url(#centroGrad)" stroke="#c6a700" stroke-width="2" />
+
+    </g>
+
+  </svg>
+</div>
+
+</div>
+
+<script>
+
+function mostrarFlor(){
+    document.getElementById("pagina1").style.display = "none";
+    document.getElementById("pagina2").style.display = "flex";
+}
+
+/* corazones */
+function crearCorazon(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (15 + Math.random()*25) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=> heart.remove(),8000);
+}
+
+setInterval(crearCorazon,350);
+
+/* flor */
+document.addEventListener("DOMContentLoaded", () => {
+  const petalos = document.querySelectorAll("[data-index]");
+  const modal = document.getElementById("modal");
+  const overlay = document.getElementById("overlay");
+  const modalImage = document.getElementById("modalImage");
+  const closeBtn = document.getElementById("closeBtn");
+
+  petalos.forEach(p => {
+    p.addEventListener("click", () => {
+      const i = p.getAttribute("data-index");
+      modalImage.src = `cuadro${i}.jpeg`;
+      modal.style.display = "block";
+      overlay.style.display = "block";
+    });
+  });
+
+  const cerrar = () => {
+    modal.style.display = "none";
+    overlay.style.display = "none";
+  };
+
+  closeBtn.addEventListener("click", cerrar);
+  overlay.addEventListener("click", cerrar);
+
+  const videoOverlay = document.getElementById("videoOverlay");
+  const videoPlayer = document.getElementById("videoPlayer");
+  const closeVideo = document.getElementById("closeVideo");
+
+  const centro = document.querySelector("#flor-movil circle:last-of-type");
+
+  centro.addEventListener("click", () => {
+    videoPlayer.src = "video.mp4";
+    videoOverlay.style.display = "flex";
+    videoPlayer.play();
+  });
+
+  const cerrarVideo = () => {
+    videoOverlay.style.display = "none";
+    videoPlayer.pause();
+    videoPlayer.src = "";
+  };
+
+  closeVideo.addEventListener("click", cerrarVideo);
+
+  videoOverlay.addEventListener("click", (e) => {
+    if (e.target === videoOverlay) cerrarVideo();
+  });
+});
+
+</script>
+
+</body>
+</html>
